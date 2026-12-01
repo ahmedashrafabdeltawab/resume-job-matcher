@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+streamlit
+requests
+pdfplumber
+sentence-transformers
+openai
+python-dotenv

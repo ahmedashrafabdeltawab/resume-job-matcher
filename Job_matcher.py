@@ -5,13 +5,14 @@ import os
 from dotenv import load_dotenv 
 
 model = SentenceTransformer("all-MiniLM-L6-v2")                     #Convert text to embeddings
-client = OpenAI(api_key=os.getenv("API-KEY-NAME"))
+load_dotenv()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 def rank_resume(resume_text:str , job_description:str)->float:
     embeddings = model.encode([resume_text , job_description] , convert_to_tensor=True)
-    score = util.cos_sim()
-    return round(score*10,2)
+    score = util.cos_sim(embeddings[0], embeddings[1]).item()  # cosine similarity in [-1, 1]
+    return round(score * 10, 2)
 
 
 def gpt_rank_resume(resume_text:str , job_description:str)->float:

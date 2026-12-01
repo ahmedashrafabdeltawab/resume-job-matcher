@@ -18,6 +18,6 @@ async def rank_resume_api(file:UploadFile = File(...) , job_description:str = Fo
     if use_gpt:
         gpt_score = gpt_rank_resume(resume_text,job_description)
     return{
-        "Embedding_score":score , "gpt_score":gpt_score , "resume_text":resume_text[:1000]
+        "embedding_score":score , "gpt_score":gpt_score , "resume_text":resume_text[:1000]
         
     }
